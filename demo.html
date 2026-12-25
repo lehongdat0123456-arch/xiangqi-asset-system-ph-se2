@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xiangqi Asset System — Phase 2 Demo</title>
+  <link rel="stylesheet" href="xiangqi-tokens.css">
+  <link rel="stylesheet" href="xiangqi-assets.css">
+</head>
+<body>
+  <!-- Inline SVG Sprite (no fetch required) -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <!-- Shared Master Piece Geometry (Neo-Oriental Minimal Style B) -->
+    <g id="xq-piece-base">
+      <circle cx="50" cy="54" r="44" fill="var(--xq-shadow)" opacity="0.28"/>
+      <circle cx="50" cy="50" r="45" fill="var(--xq-walnut)"/>
+      <circle cx="50" cy="50" r="41.5" fill="var(--xq-bevel)"/>
+      <circle cx="50" cy="49.5" r="38" fill="var(--xq-ivory)"/>
+      <circle cx="50" cy="49.5" r="32.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.35"/>
+    </g>
+
+    <!-- 14 Piece Glyph Definitions (Han + Vietnamese separated from base geometry) -->
+    <!-- RED -->
+    <symbol id="xq-glyph-r-general-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">帅</text></symbol>
+    <symbol id="xq-glyph-r-general-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TƯỚNG</text></symbol>
+
+    <symbol id="xq-glyph-r-advisor-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">仕</text></symbol>
+    <symbol id="xq-glyph-r-advisor-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">SĨ</text></symbol>
+
+    <symbol id="xq-glyph-r-elephant-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">相</text></symbol>
+    <symbol id="xq-glyph-r-elephant-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TƯỢNG</text></symbol>
+
+    <symbol id="xq-glyph-r-horse-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">傌</text></symbol>
+    <symbol id="xq-glyph-r-horse-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">MÃ</text></symbol>
+
+    <symbol id="xq-glyph-r-rook-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">俥</text></symbol>
+    <symbol id="xq-glyph-r-rook-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">XE</text></symbol>
+
+    <symbol id="xq-glyph-r-cannon-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">炮</text></symbol>
+    <symbol id="xq-glyph-r-cannon-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">PHÁO</text></symbol>
+
+    <symbol id="xq-glyph-r-pawn-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">兵</text></symbol>
+    <symbol id="xq-glyph-r-pawn-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TỐT</text></symbol>
+
+    <!-- BLACK -->
+    <symbol id="xq-glyph-b-general-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">将</text></symbol>
+    <symbol id="xq-glyph-b-general-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TƯỚNG</text></symbol>
+
+    <symbol id="xq-glyph-b-advisor-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">士</text></symbol>
+    <symbol id="xq-glyph-b-advisor-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">SĨ</text></symbol>
+
+    <symbol id="xq-glyph-b-elephant-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">象</text></symbol>
+    <symbol id="xq-glyph-b-elephant-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TƯỢNG</text></symbol>
+
+    <symbol id="xq-glyph-b-horse-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">馬</text></symbol>
+    <symbol id="xq-glyph-b-horse-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">MÃ</text></symbol>
+
+    <symbol id="xq-glyph-b-rook-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">車</text></symbol>
+    <symbol id="xq-glyph-b-rook-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">XE</text></symbol>
+
+    <symbol id="xq-glyph-b-cannon-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">砲</text></symbol>
+    <symbol id="xq-glyph-b-cannon-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">PHÁO</text></symbol>
+
+    <symbol id="xq-glyph-b-pawn-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">卒</text></symbol>
+    <symbol id="xq-glyph-b-pawn-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TỐT</text></symbol>
+  </defs>
+</svg>
+
+
+  <main class="xq-stage" id="xq-stage" data-xq-lang="zh">
+    <div class="xq-board-frame">
+      <div class="xq-board-wrap" id="xq-board-wrap">
+        <div id="xq-board-mount"></div>
+        <div id="xq-overlay-mount"></div>
+        <div class="xq-pieces-layer" id="xq-pieces-layer"></div>
+      </div>
+    </div>
+
+    <div class="xq-controls">
+      <button type="button" class="xq-btn is-active" id="btn-lang">Ngôn ngữ: Hán / Việt</button>
+      <button type="button" class="xq-btn" id="btn-last-move">Last Move</button>
+      <button type="button" class="xq-btn" id="btn-check">Check Pulse</button>
+      <button type="button" class="xq-btn" id="btn-capture">Capture Flash</button>
+      <button type="button" class="xq-btn" id="btn-reset">Reset</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import {
+      XQ_INITIAL_SETUP,
+      renderBoardSVG,
+      renderOverlaySVG,
+      createPieceElement,
+      setLanguage,
+      setPieceState,
+    } from './xiangqi-system.js';
+
+    const stage = document.getElementById('xq-stage');
+    const boardMount = document.getElementById('xq-board-mount');
+    const overlayMount = document.getElementById('xq-overlay-mount');
+    const piecesLayer = document.getElementById('xq-pieces-layer');
+
+    boardMount.innerHTML = renderBoardSVG();
+
+    const state = {
+      lang: 'zh',
+      selectedId: null,
+      showLastMove: true,
+      showCheck: false,
+      captureId: null,
+      legalMoves: [],
+    };
+
+    const pieceEls = new Map();
+    for (const p of XQ_INITIAL_SETUP) {
+      const el = createPieceElement(p);
+      el.addEventListener('click', () => {
+        state.selectedId = state.selectedId === p.id ? null : p.id;
+        state.legalMoves = state.selectedId
+          ? [
+              { col: p.col, row: Math.max(0, p.row - 1), capture: false },
+              { col: Math.min(8, p.col + 1), row: p.row, capture: false },
+              { col: Math.max(0, p.col - 1), row: p.row, capture: true },
+            ]
+          : [];
+        sync();
+      });
+      pieceEls.set(p.id, { meta: p, el });
+      piecesLayer.appendChild(el);
+    }
+
+    function sync() {
+      setLanguage(stage, state.lang);
+      const selected = state.selectedId ? pieceEls.get(state.selectedId)?.meta : null;
+      const checkPos = state.showCheck ? { col: 4, row: 0 } : null;
+      const capturePos = state.captureId ? pieceEls.get(state.captureId)?.meta : null;
+
+      overlayMount.innerHTML = renderOverlaySVG({
+        legalMoves: state.legalMoves,
+        lastMove: state.showLastMove ? { from: { col: 1, row: 7 }, to: { col: 4, row: 7 } } : null,
+        selectedPos: selected ? { col: selected.col, row: selected.row } : null,
+        checkPos,
+        capturePos: capturePos ? { col: capturePos.col, row: capturePos.row } : null,
+      });
+
+      for (const [id, { el }] of pieceEls.entries()) {
+        setPieceState(el, {
+          selected: state.selectedId === id,
+          check: state.showCheck && id === 'b-g-1',
+          captureFlash: state.captureId === id,
+        });
+      }
+    }
+
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      state.lang = state.lang === 'zh' ? 'vi' : 'zh';
+      sync();
+    });
+    document.getElementById('btn-last-move').addEventListener('click', (e) => {
+      state.showLastMove = !state.showLastMove;
+      e.currentTarget.classList.toggle('is-active', state.showLastMove);
+      sync();
+    });
+    document.getElementById('btn-check').addEventListener('click', (e) => {
+      state.showCheck = !state.showCheck;
+      e.currentTarget.classList.toggle('is-active', state.showCheck);
+      sync();
+    });
+    document.getElementById('btn-capture').addEventListener('click', () => {
+      state.captureId = 'b-p-3';
+      sync();
+      setTimeout(() => { state.captureId = null; sync(); }, 320);
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.selectedId = null;
+      state.legalMoves = [];
+      state.showCheck = false;
+      state.captureId = null;
+      sync();
+    });
+
+    sync();
+  </script>
+</body>
+</html>

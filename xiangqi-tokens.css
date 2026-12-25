@@ -1,0 +1,31 @@
+:root {
+  /* Locked Layout & Geometry */
+  --xq-viewport-w: 390px;
+  --xq-viewport-h: 844px;
+  --xq-cols: 9;
+  --xq-rows: 10;
+  --xq-cell: 40.5px;
+  --xq-pad: 21px;
+  --xq-board-w: calc(var(--xq-pad) * 2 + (var(--xq-cols) - 1) * var(--xq-cell)); /* 366px */
+  --xq-board-h: calc(var(--xq-pad) * 2 + (var(--xq-rows) - 1) * var(--xq-cell)); /* 406.5px */
+  --xq-piece-size: 37.5px; /* 37-38 dp locked */
+
+  /* Locked Color System */
+  --xq-bg: #1C1A17;
+  --xq-board: #E6CFA8;
+  --xq-walnut: #5C4028;
+  --xq-board-ink: #4A3728;
+  --xq-ivory: #F7EFE1;
+  --xq-bevel: #D8C3A5;
+  --xq-red: #B83227;
+  --xq-black: #1E262B;
+  --xq-amber: #E5A93C;
+  --xq-valid-move: #2D8A6E;
+  --xq-check: #E03E36;
+  --xq-cta: #C8923A;
+  --xq-shadow: #2B1D12;
+
+  /* Typography */
+  --xq-font-han: "Noto Serif SC", "Source Han Serif SC", "PingFang SC", "Songti SC", serif;
+  --xq-font-vi: "Be Vietnam Pro", "Noto Sans", system-ui, -apple-system, sans-serif;
+}

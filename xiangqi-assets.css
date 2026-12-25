@@ -1,0 +1,254 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--xq-bg);
+  color: var(--xq-ivory);
+  font-family: var(--xq-font-vi);
+  display: grid;
+  place-items: center;
+}
+
+.xq-stage {
+  width: min(100vw, var(--xq-viewport-w));
+  min-height: min(100vh, var(--xq-viewport-h));
+  background: var(--xq-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Outer frame separated from coordinate surface so border never shifts 90 intersections */
+.xq-board-frame {
+  width: 100%;
+  max-width: 374px;
+  padding: 4px;
+  background: var(--xq-walnut);
+  border-radius: 8px;
+  box-shadow: 0 14px 32px rgba(43, 29, 18, 0.55);
+}
+
+.xq-board-wrap {
+  width: 100%;
+  aspect-ratio: 366 / 406.5;
+  background: var(--xq-board);
+  border-radius: 4px;
+  position: relative;
+  overflow: visible;
+}
+
+.xq-board-svg,
+.xq-overlay-svg,
+.xq-pieces-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.xq-overlay-svg {
+  pointer-events: none;
+  z-index: 2;
+}
+
+.xq-pieces-layer {
+  z-index: 3;
+}
+
+/* River Typography */
+.xq-river-zh,
+.xq-river-vi {
+  fill: var(--xq-board-ink);
+  opacity: 0.72;
+  letter-spacing: 0.14em;
+  pointer-events: none;
+}
+
+.xq-river-zh {
+  font-family: var(--xq-font-han);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.xq-river-vi {
+  font-family: var(--xq-font-vi);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Language Toggle (Runtime) */
+.xq-river-vi,
+.xq-piece .xq-glyph-vi {
+  display: none;
+}
+
+[data-xq-lang="vi"] .xq-river-zh,
+[data-xq-lang="vi"] .xq-piece .xq-glyph-zh {
+  display: none;
+}
+
+[data-xq-lang="vi"] .xq-river-vi,
+[data-xq-lang="vi"] .xq-piece .xq-glyph-vi {
+  display: inline;
+}
+
+/* Piece Base */
+.xq-piece {
+  position: absolute;
+  width: 10.2459%; /* 37.5dp / 366dp: fixed percentage avoids unsupported CSS calc multiplication */
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 140ms ease;
+  z-index: 3;
+}
+
+.xq-piece--red { color: var(--xq-red); }
+.xq-piece--black { color: var(--xq-black); }
+
+.xq-piece-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.xq-svg-text {
+  fill: currentColor;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 700;
+}
+
+.xq-svg-han {
+  font-family: var(--xq-font-han);
+  font-size: 40px;
+}
+
+.xq-svg-vi {
+  font-family: var(--xq-font-vi);
+  font-size: 16.5px;
+  letter-spacing: 0.4px;
+}
+
+/* Visual States (Shared SVG Base, zero coordinate drift) */
+.xq-piece::after {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  border: 2.5px solid transparent;
+}
+
+.xq-piece.is-selected {
+  z-index: 5;
+}
+.xq-piece.is-selected::after {
+  opacity: 1;
+  border-color: var(--xq-amber);
+  box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.35);
+}
+
+.xq-piece.is-check::after {
+  opacity: 1;
+  border-color: var(--xq-check);
+  animation: xq-check-pulse 1s ease-in-out infinite;
+}
+
+.xq-piece.is-capture-flash {
+  animation: xq-capture-flash 260ms ease-out forwards;
+  z-index: 8;
+}
+
+@keyframes xq-check-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.14); opacity: 0.35; }
+}
+
+@keyframes xq-capture-flash {
+  0% { filter: brightness(1); opacity: 1; }
+  45% { filter: brightness(2.1); opacity: 0.95; }
+  100% { filter: brightness(1); opacity: 0.25; }
+}
+
+/* Board Overlay Layers */
+.xq-ov-legal-dot {
+  fill: var(--xq-valid-move);
+  opacity: 0.88;
+}
+
+.xq-ov-legal-ring {
+  fill: none;
+  stroke: var(--xq-valid-move);
+  stroke-width: 2.4;
+  opacity: 0.9;
+}
+
+.xq-ov-last-move {
+  fill: rgba(229, 169, 60, 0.16);
+  stroke: var(--xq-amber);
+  stroke-width: 2;
+}
+
+.xq-ov-selected {
+  fill: none;
+  stroke: var(--xq-cta);
+  stroke-width: 2.4;
+}
+
+.xq-ov-check {
+  fill: rgba(224, 62, 54, 0.18);
+  stroke: var(--xq-check);
+  stroke-width: 2.4;
+  animation: xq-check-pulse 1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.xq-ov-capture {
+  fill: rgba(247, 239, 225, 0.55);
+  stroke: var(--xq-amber);
+  stroke-width: 2;
+  animation: xq-capture-flash 260ms ease-out forwards;
+}
+
+/* Demo HUD Controls */
+.xq-controls {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.xq-btn {
+  background: #2A251F;
+  color: var(--xq-ivory);
+  border: 1px solid var(--xq-walnut);
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.xq-btn.is-active,
+.xq-btn--primary {
+  background: var(--xq-cta);
+  color: #1C1A17;
+  border-color: var(--xq-amber);
+}

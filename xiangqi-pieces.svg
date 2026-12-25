@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <!-- Shared Master Piece Geometry (Neo-Oriental Minimal Style B) -->
+    <g id="xq-piece-base">
+      <circle cx="50" cy="54" r="44" fill="var(--xq-shadow)" opacity="0.28"/>
+      <circle cx="50" cy="50" r="45" fill="var(--xq-walnut)"/>
+      <circle cx="50" cy="50" r="41.5" fill="var(--xq-bevel)"/>
+      <circle cx="50" cy="49.5" r="38" fill="var(--xq-ivory)"/>
+      <circle cx="50" cy="49.5" r="32.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.35"/>
+    </g>
+
+    <!-- 14 Piece Glyph Definitions (Han + Vietnamese separated from base geometry) -->
+    <!-- RED -->
+    <symbol id="xq-glyph-r-general-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">帅</text></symbol>
+    <symbol id="xq-glyph-r-general-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TƯỚNG</text></symbol>
+
+    <symbol id="xq-glyph-r-advisor-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">仕</text></symbol>
+    <symbol id="xq-glyph-r-advisor-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">SĨ</text></symbol>
+
+    <symbol id="xq-glyph-r-elephant-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">相</text></symbol>
+    <symbol id="xq-glyph-r-elephant-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TƯỢNG</text></symbol>
+
+    <symbol id="xq-glyph-r-horse-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">傌</text></symbol>
+    <symbol id="xq-glyph-r-horse-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">MÃ</text></symbol>
+
+    <symbol id="xq-glyph-r-rook-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">俥</text></symbol>
+    <symbol id="xq-glyph-r-rook-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">XE</text></symbol>
+
+    <symbol id="xq-glyph-r-cannon-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">炮</text></symbol>
+    <symbol id="xq-glyph-r-cannon-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">PHÁO</text></symbol>
+
+    <symbol id="xq-glyph-r-pawn-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">兵</text></symbol>
+    <symbol id="xq-glyph-r-pawn-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TỐT</text></symbol>
+
+    <!-- BLACK -->
+    <symbol id="xq-glyph-b-general-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">将</text></symbol>
+    <symbol id="xq-glyph-b-general-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TƯỚNG</text></symbol>
+
+    <symbol id="xq-glyph-b-advisor-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">士</text></symbol>
+    <symbol id="xq-glyph-b-advisor-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">SĨ</text></symbol>
+
+    <symbol id="xq-glyph-b-elephant-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">象</text></symbol>
+    <symbol id="xq-glyph-b-elephant-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TƯỢNG</text></symbol>
+
+    <symbol id="xq-glyph-b-horse-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">馬</text></symbol>
+    <symbol id="xq-glyph-b-horse-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">MÃ</text></symbol>
+
+    <symbol id="xq-glyph-b-rook-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">車</text></symbol>
+    <symbol id="xq-glyph-b-rook-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">XE</text></symbol>
+
+    <symbol id="xq-glyph-b-cannon-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">砲</text></symbol>
+    <symbol id="xq-glyph-b-cannon-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">PHÁO</text></symbol>
+
+    <symbol id="xq-glyph-b-pawn-zh" viewBox="0 0 100 100"><text x="50" y="52" class="xq-svg-text xq-svg-han">卒</text></symbol>
+    <symbol id="xq-glyph-b-pawn-vi" viewBox="0 0 100 100"><text x="50" y="51" class="xq-svg-text xq-svg-vi">TỐT</text></symbol>
+  </defs>
+</svg>
